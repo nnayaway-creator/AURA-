@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA — Talent, Craft & Effort Payout Engine</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#090d16" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --border: #374151;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-text: #090d16;
+      --ok: #10b981;
+      --warn: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 12px 88px 12px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--ok);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .account-strip {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .hud-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .hud-label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hud-money {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--ok);
+    }
+
+    .hud-aura {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .filter-wrap {
+      margin-bottom: 12px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    h2 { font-size: 1.08rem; font-weight: 800; }
+    h3 { font-size: 1rem; font-weight: 700; margin: 6px 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .farm-card {
+      border-left: 4px solid var(--ok);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.74rem;
+    }
+
+    .badge {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .muted {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .note-box {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 9px;
+      margin: 10px 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+    }
+
+    .post-text {
+      margin: 8px 0 10px 0;
+      font-size: 0.92rem;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-row.split > button {
+      flex: 1;
+    }
+
+    button {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      min-height: 46px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button.btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: auto;
+    }
+
+    button.btn-audit {
+      background: var(--ok);
+      color: var(--accent-text);
+    }
+
+    .composer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chat-bubble {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .chat-bubble.system-msg {
+      border-left: 4px solid var(--accent);
+    }
+
+    .chat-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-form button {
+      width: auto;
+      padding: 0 18px;
+    }
+
+    .field-label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .top-gap {
+      margin-top: 12px;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 40;
+    }
+
+    nav.bottom-nav button {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 0;
+      font-size: 0.72rem;
+      padding: 8px 4px;
+      min-height: 56px;
+    }
+
+    nav.bottom-nav button.active-tab {
+      color: var(--accent);
+      border-top: 3px solid var(--accent);
+      background: rgba(245, 158, 11, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div id="aria-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true">
+    AURA ready.
+  </div>
+
+  <header>
+    <div class="brand-row">
+      <h1>AURA</h1>
+      <span id="edge-status-badge" class="status-pill">CONNECTING...</span>
+    </div>
+    <p class="subtitle">Real Effort. Verified Craft. Direct Payouts.</p>
+    <div class="account-strip">
+      <span>Account: <strong id="hud-account-name">@Verified_Builder</strong></span>
+      <span class="badge badge-gold">KNOWN ID</span>
+    </div>
+    <div class="hud">
+      <div class="hud-card">
+        <span class="hud-label">Earned Cash Wallet</span>
+        <span id="hud-real-wallet" class="hud-money">$24.50</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Effort Score (AURA)</span>
+        <span id="hud-aura-balance" class="hud-aura">145 AURA</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="filter-wrap">
+      <label for="field-select" class="sr-only">Filter category</label>
+      <select id="field-select" onchange="window.AURA.filterField(this.value)">
+        <option value="ALL">All Talent & Craft Tracks</option>
+        <option value="STEM">Technical, Engineering & Data</option>
+        <option value="LANGUAGES_VOCATIONAL">Hands-On Craft, Trades & Vocational</option>
+        <option value="BUSINESS_ECONOMIC_DEV">Commerce, Operations & Templates</option>
+        <option value="LEGAL_CIVIC_RESEARCH">Field Research, Documentation & Audits</option>
+      </select>
+    </div>
+
+    <section id="workspace-container" aria-label="Workspace"></section>
+  </main>
+
+  <nav class="bottom-nav" role="tablist" aria-label="Primary Navigation">
+    <button type="button" role="tab" data-nav-tab="AURA_BOUNTIES" aria-selected="true" class="active-tab" onclick="window.AURA.switchTab('AURA_BOUNTIES')">EARN</button>
+    <button type="button" role="tab" data-nav-tab="FARM_MARKET" aria-selected="false" onclick="window.AURA.switchTab('FARM_MARKET')">CRAFT</button>
+    <button type="button" role="tab" data-nav-tab="THE_COMMONS" aria-selected="false" onclick="window.AURA.switchTab('THE_COMMONS')">PROOF</button>
+    <button type="button" role="tab" data-nav-tab="DEAL_CHAT" aria-selected="false" onclick="window.AURA.switchTab('DEAL_CHAT')">DEALS</button>
+    <button type="button" role="tab" data-nav-tab="WALLET" aria-selected="false" onclick="window.AURA.switchTab('WALLET')">PAYOUT</button>
+  </nav>
+
+  <script src="/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+    }
+  </script>
+</body>
+</html>
