@@ -3,399 +3,449 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA — Talent, Craft & Effort Payout Engine</title>
-  <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#090d16" />
+  <title>AURA — Real Effort. Verified Craft. Direct Payouts.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --surface-2: #1f2937;
-      --border: #374151;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --accent: #f59e0b;
-      --accent-text: #090d16;
-      --ok: #10b981;
-      --warn: #ef4444;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.5;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 12px 12px 88px 12px;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-    }
-
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .brand-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    h1 {
-      font-size: 1.4rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-    }
-
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--ok);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-    }
-
-    .subtitle {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .account-strip {
-      margin-top: 10px;
-      padding: 8px 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-    }
-
-    .hud {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .hud-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .hud-label {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .hud-money {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--ok);
-    }
-
-    .hud-aura {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--accent);
-    }
-
-    .filter-wrap {
-      margin-bottom: 12px;
-    }
-
-    select, input, textarea {
-      width: 100%;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px;
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    h2 { font-size: 1.08rem; font-weight: 800; }
-    h3 { font-size: 1rem; font-weight: 700; margin: 6px 0; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .farm-card {
-      border-left: 4px solid var(--ok);
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      font-size: 0.74rem;
-    }
-
-    .badge {
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-    }
-
-    .badge-gold {
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
-
-    .muted {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .note-box {
-      background: var(--bg);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      padding: 9px;
-      margin: 10px 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.86rem;
-      margin-bottom: 10px;
-    }
-
-    .post-text {
-      margin: 8px 0 10px 0;
-      font-size: 0.92rem;
-    }
-
-    .action-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .action-row.split > button {
-      flex: 1;
-    }
-
-    button {
-      background: var(--accent);
-      color: var(--accent-text);
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      min-height: 46px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    button.btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      width: auto;
-    }
-
-    button.btn-audit {
-      background: var(--ok);
-      color: var(--accent-text);
-    }
-
-    .composer-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .chat-feed {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .chat-bubble {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .chat-bubble.system-msg {
-      border-left: 4px solid var(--accent);
-    }
-
-    .chat-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .chat-form {
-      display: flex;
-      gap: 8px;
-    }
-
-    .chat-form button {
-      width: auto;
-      padding: 0 18px;
-    }
-
-    .field-label {
-      display: block;
-      margin-top: 10px;
-      margin-bottom: 4px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .top-gap {
-      margin-top: 12px;
-    }
-
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 40;
-    }
-
-    nav.bottom-nav button {
-      background: transparent;
-      color: var(--muted);
-      border-radius: 0;
-      font-size: 0.72rem;
-      padding: 8px 4px;
-      min-height: 56px;
-    }
-
-    nav.bottom-nav button.active-tab {
-      color: var(--accent);
-      border-top: 3px solid var(--accent);
-      background: rgba(245, 158, 11, 0.1);
+      background-color: #070b14;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding-bottom: 5.5rem;
     }
   </style>
 </head>
-<body>
-  <div id="aria-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true">
-    AURA ready.
-  </div>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <div class="max-w-xl mx-auto px-4 pt-5 space-y-4">
 
-  <header>
-    <div class="brand-row">
-      <h1>AURA</h1>
-      <span id="edge-status-badge" class="status-pill">CONNECTING...</span>
-    </div>
-    <p class="subtitle">Real Effort. Verified Craft. Direct Payouts.</p>
-    <div class="account-strip">
-      <span>Account: <strong id="hud-account-name">@Verified_Builder</strong></span>
-      <span class="badge badge-gold">KNOWN ID</span>
-    </div>
-    <div class="hud">
-      <div class="hud-card">
-        <span class="hud-label">Earned Cash Wallet</span>
-        <span id="hud-real-wallet" class="hud-money">$24.50</span>
+    <!-- Top Header & Live Status -->
+    <header class="bg-[#0d1424] border border-slate-800/90 rounded-2xl p-4 space-y-3 shadow-lg">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 class="text-2xl font-extrabold tracking-wide text-amber-400">AURA</h1>
+          <p class="text-xs text-slate-400">Real Effort. Verified Craft. Direct Payouts.</p>
+        </div>
+        <span id="db-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="db-status-dot"></span>
+          <span id="db-status-text">CONNECTING DB...</span>
+        </span>
       </div>
-      <div class="hud-card">
-        <span class="hud-label">Effort Score (AURA)</span>
-        <span id="hud-aura-balance" class="hud-aura">145 AURA</span>
-      </div>
-    </div>
-  </header>
 
-  <main>
-    <div class="filter-wrap">
-      <label for="field-select" class="sr-only">Filter category</label>
-      <select id="field-select" onchange="window.AURA.filterField(this.value)">
-        <option value="ALL">All Talent & Craft Tracks</option>
-        <option value="STEM">Technical, Engineering & Data</option>
-        <option value="LANGUAGES_VOCATIONAL">Hands-On Craft, Trades & Vocational</option>
-        <option value="BUSINESS_ECONOMIC_DEV">Commerce, Operations & Templates</option>
-        <option value="LEGAL_CIVIC_RESEARCH">Field Research, Documentation & Audits</option>
+      <!-- Open Account Handle Strip -->
+      <div class="flex items-center justify-between bg-[#080d19] border border-slate-800 rounded-xl px-3.5 py-2.5">
+        <div class="truncate pr-2">
+          <span class="text-xs text-slate-400">Account:</span>
+          <span id="header-handle" class="text-sm font-semibold text-slate-100 ml-1">@Guest_Earner</span>
+        </div>
+        <span id="header-id-badge" class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase bg-amber-500/15 text-amber-300 border border-amber-500/40">
+          OPEN ACCESS
+        </span>
+      </div>
+
+      <!-- Wallets: Clean $0.00 & 0 AURA Defaults -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-[#080d19] border border-slate-800 rounded-xl p-3.5">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 leading-tight">
+            Earned Cash<br />Wallet
+          </p>
+          <p id="cash-balance" class="text-2xl font-extrabold text-emerald-400 mt-1.5">$0.00</p>
+        </div>
+        <div class="bg-[#080d19] border border-slate-800 rounded-xl p-3.5">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 leading-tight">
+            Effort Score<br />(AURA)
+          </p>
+          <p id="aura-balance" class="text-2xl font-extrabold text-amber-400 mt-1.5">0 AURA</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Track Filter -->
+    <div>
+      <select id="track-filter" class="w-full bg-[#0d1424] border border-slate-800 text-slate-100 text-sm font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-amber-400">
+        <option value="ALL">All Talent &amp; Craft Tracks</option>
+        <option value="MEDIA_FILES">Digital Files, Guides &amp; Video Lessons</option>
+        <option value="CODE_BUILD">Web, Mobile &amp; Automation Builds</option>
+        <option value="RESEARCH_AUDIT">Verification, Testing &amp; Research</option>
+        <option value="COMMUNITY_GROWTH">Outreach &amp; Creator Support</option>
       </select>
     </div>
 
-    <section id="workspace-container" aria-label="Workspace"></section>
-  </main>
+    <!-- TAB 1: EARN (Open Showcase First) -->
+    <section id="tab-earn" class="tab-panel space-y-3">
+      <div class="bg-[#0d1424] border border-slate-800 rounded-2xl p-4 space-y-2">
+        <h2 class="text-lg font-bold text-white">Open Opportunities &amp; Live Tracks</h2>
+        <p class="text-sm text-slate-400">
+          Browse open opportunities immediately without creating an account first. Set your handle in <span class="text-amber-300 font-medium">PAYOUT</span> whenever you are ready to track payouts and AURA.
+        </p>
+      </div>
 
-  <nav class="bottom-nav" role="tablist" aria-label="Primary Navigation">
-    <button type="button" role="tab" data-nav-tab="AURA_BOUNTIES" aria-selected="true" class="active-tab" onclick="window.AURA.switchTab('AURA_BOUNTIES')">EARN</button>
-    <button type="button" role="tab" data-nav-tab="FARM_MARKET" aria-selected="false" onclick="window.AURA.switchTab('FARM_MARKET')">CRAFT</button>
-    <button type="button" role="tab" data-nav-tab="THE_COMMONS" aria-selected="false" onclick="window.AURA.switchTab('THE_COMMONS')">PROOF</button>
-    <button type="button" role="tab" data-nav-tab="DEAL_CHAT" aria-selected="false" onclick="window.AURA.switchTab('DEAL_CHAT')">DEALS</button>
-    <button type="button" role="tab" data-nav-tab="WALLET" aria-selected="false" onclick="window.AURA.switchTab('WALLET')">PAYOUT</button>
+      <div class="bg-[#0d1424] border border-slate-800 rounded-2xl p-4 space-y-2" data-track="MEDIA_FILES">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase text-emerald-400">Seed Plot · File &amp; Lesson</span>
+          <span class="text-xs text-slate-400">Direct Payout</span>
+        </div>
+        <h3 class="font-bold text-slate-100">Publish Practical Guides, Templates &amp; Video Lessons</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Creators share structured files, playbooks, and lessons. Curators stake AURA to verify quality before buyers unlock them in the Harvest Market.
+        </p>
+        <button onclick="switchTab('farm')" class="mt-1 inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">
+          Open FARM Curation
+        </button>
+      </div>
+
+      <div class="bg-[#0d1424] border border-slate-800 rounded-2xl p-4 space-y-2" data-track="RESEARCH_AUDIT">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase text-amber-400">Peer Verification</span>
+          <span class="text-xs text-slate-400">+25 AURA Reward</span>
+        </div>
+        <h3 class="font-bold text-slate-100">Audit Completed Deliverables &amp; Escrow Milestones</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Review submitted proof fairly. Approved work releases net cash to the maker and awards AURA points to both maker and auditors.
+        </p>
+        <button onclick="switchTab('proof')" class="mt-1 inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-100 hover:bg-slate-700 transition">
+          Open PROOF Audits
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: FARM (Renamed from CRAFT) -->
+    <section id="tab-farm" class="tab-panel hidden space-y-3">
+      <div class="bg-[#0d1424] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">FARM · Curation &amp; Harvest Market</h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Stake at least <span class="text-amber-300 font-semibold">5 AURA</span> on a submission. Reaching <span class="text-emerald-300 font-semibold">50 AURA</span> graduates it to <span class="text-slate-200 font-semibold">HARVEST_MARKET</span>.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Asset / Lesson ID</label>
+          <input id="farm-asset-id" type="text" value="lesson-starter-01" class="w-full bg-[#080d19] border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Stake Amount (Minimum 5 AURA)</label>
+          <input id="farm-stake-amount" type="number" min="5" step="1" value="5" class="w-full bg-[#080d19] border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <button id="btn-stake-farm" onclick="submitFarmStake()" class="w-full py-3 rounded-xl text-sm font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">
+          Stake AURA in FARM
+        </button>
+        <p id="farm-status" class="text-xs text-slate-400"></p>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROOF -->
+    <section id="tab-proof" class="tab-panel hidden space-y-3">
+      <div class="bg-[#0d1424] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">PROOF · Peer Audit Vote</h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Submit an audit approval for a verified escrow deliverable through your live Supabase backend.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Escrow ID</label>
+          <input id="proof-escrow-id" type="text" placeholder="e.g. escrow_101" class="w-full bg-[#080d19] border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Solver User ID</label>
+            <input id="proof-solver-id" type="text" placeholder="solver_id" class="w-full bg-[#080d19] border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Net Escrow (USD)</label>
+            <input id="proof-net-usd" type="number" min="0" step="0.01" placeholder="0.00" class="w-full bg-[#080d19] border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <button onclick="submitAuditVote()" class="w-full py-3 rounded-xl text-sm font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition">
+          Approve Deliverable
+        </button>
+        <p id="proof-status" class="text-xs text-slate-400"></p>
+      </div>
+    </section>
+
+    <!-- TAB 4: DEALS -->
+    <section id="tab-deals" class="tab-panel hidden space-y-3">
+      <div class="bg-[#0d1424] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">DEALS · Escrow Deal Room</h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Messages sent inside an Escrow Deal Room automatically redact external contact details and links to protect both sides.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Channel Type</label>
+            <select id="deal-channel-type" class="w-full bg-[#080d19] border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+              <option value="ESCROW_DEAL_ROOM">ESCROW_DEAL_ROOM</option>
+              <option value="PUBLIC_FEED">PUBLIC_FEED</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Escrow ID (Optional)</label>
+            <input id="deal-escrow-id" type="text" placeholder="escrow_101" class="w-full bg-[#080d19] border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Message</label>
+          <textarea id="deal-message-body" rows="3" placeholder="Share milestone updates or deliverables..." class="w-full bg-[#080d19] border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <button onclick="sendDealMessage()" class="w-full py-3 rounded-xl text-sm font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">
+          Send Message
+        </button>
+        <p id="deal-status" class="text-xs text-slate-400"></p>
+      </div>
+    </section>
+
+    <!-- TAB 5: PAYOUT (Known Account & Cash Wallet) -->
+    <section id="tab-payout" class="tab-panel hidden space-y-3">
+      <div class="bg-[#0d1424] border border-slate-800 rounded-2xl p-4 space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-white">Known Account &amp; Cash Payout</h2>
+        </div>
+
+        <div class="bg-[#080d19] border border-slate-800/90 rounded-2xl p-4 space-y-3">
+          <h3 class="text-base font-bold text-white">Account Handle</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Your identity is visible to buyers and clients so your wins and payouts stay tied to you.
+          </p>
+
+          <div>
+            <label for="known-account-input" class="block text-xs font-semibold text-slate-200 mb-1.5">
+              Your Public Maker/Earner Name
+            </label>
+            <input
+              id="known-account-input"
+              type="text"
+              placeholder="Enter your public handle (e.g. Nnaya_Leo)"
+              class="w-full bg-[#0d1424] border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <button
+            id="btn-save-handle"
+            onclick="saveKnownAccount()"
+            class="w-full py-3 rounded-xl text-sm font-bold bg-[#141d33] hover:bg-[#1c2846] text-white border border-slate-700 transition"
+          >
+            Save Known Account Name
+          </button>
+          <p id="account-status" class="text-xs text-emerald-400"></p>
+        </div>
+
+        <div class="bg-[#080d19] border border-slate-800/90 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Withdrawable Cash</span>
+            <span id="payout-cash-display" class="text-lg font-extrabold text-emerald-400">$0.00</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Balances begin at <span class="text-slate-200 font-semibold">$0.00</span> and <span class="text-slate-200 font-semibold">0 AURA</span> and grow from verified work, FARM curation, and completed payouts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Bottom Navigation Bar: EARN | FARM | PROOF | DEALS | PAYOUT -->
+  <nav class="fixed bottom-0 inset-x-0 bg-[#070b14]/95 backdrop-blur border-t border-slate-800 z-50">
+    <div class="max-w-xl mx-auto grid grid-cols-5 text-center">
+      <button data-nav="earn" onclick="switchTab('earn')" class="nav-btn py-3 text-[11px] font-bold tracking-wider uppercase text-amber-400 border-t-2 border-amber-400">
+        EARN
+      </button>
+      <button data-nav="farm" onclick="switchTab('farm')" class="nav-btn py-3 text-[11px] font-bold tracking-wider uppercase text-slate-400 hover:text-slate-200 border-t-2 border-transparent">
+        FARM
+      </button>
+      <button data-nav="proof" onclick="switchTab('proof')" class="nav-btn py-3 text-[11px] font-bold tracking-wider uppercase text-slate-400 hover:text-slate-200 border-t-2 border-transparent">
+        PROOF
+      </button>
+      <button data-nav="deals" onclick="switchTab('deals')" class="nav-btn py-3 text-[11px] font-bold tracking-wider uppercase text-slate-400 hover:text-slate-200 border-t-2 border-transparent">
+        DEALS
+      </button>
+      <button data-nav="payout" onclick="switchTab('payout')" class="nav-btn py-3 text-[11px] font-bold tracking-wider uppercase text-slate-400 hover:text-slate-200 border-t-2 border-transparent">
+        PAYOUT
+      </button>
+    </div>
   </nav>
 
-  <script src="/app.js"></script>
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+    const AURA_API_BASE = "https://knsaaxtsmzobvwjvqrev.supabase.co/functions/v1/dynamic-api";
+
+    const state = {
+      handle: localStorage.getItem("aura_known_handle") || "",
+      userId: localStorage.getItem("aura_user_id") || ("user_" + Math.random().toString(36).slice(2, 10)),
+      cashUsd: Number(localStorage.getItem("aura_cash_usd") || "0"),
+      auraScore: Number(localStorage.getItem("aura_score") || "0"),
+    };
+
+    if (!localStorage.getItem("aura_user_id")) {
+      localStorage.setItem("aura_user_id", state.userId);
     }
+
+    function formatUsd(val) {
+      return "$" + Number(val || 0).toFixed(2);
+    }
+
+    function renderWallet() {
+      const displayHandle = state.handle ? "@" + state.handle.replace(/^@+/, "") : "@Guest_Earner";
+      document.getElementById("header-handle").textContent = displayHandle;
+      document.getElementById("header-id-badge").textContent = state.handle ? "KNOWN ID" : "OPEN ACCESS";
+      document.getElementById("known-account-input").value = state.handle;
+      document.getElementById("cash-balance").textContent = formatUsd(state.cashUsd);
+      document.getElementById("payout-cash-display").textContent = formatUsd(state.cashUsd);
+      document.getElementById("aura-balance").textContent = `${Math.max(0, Math.floor(state.auraScore))} AURA`;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-nav") === tabName;
+        btn.classList.toggle("text-amber-400", active);
+        btn.classList.toggle("border-amber-400", active);
+        btn.classList.toggle("text-slate-400", !active);
+        btn.classList.toggle("border-transparent", !active);
+      });
+    }
+
+    function saveKnownAccount() {
+      const raw = document.getElementById("known-account-input").value.trim().replace(/^@+/, "");
+      state.handle = raw;
+      localStorage.setItem("aura_known_handle", state.handle);
+      renderWallet();
+      document.getElementById("account-status").textContent = raw
+        ? `Saved public account handle @${raw}.`
+        : "Cleared account handle; using open guest session.";
+    }
+
+    async function callApi(endpointPath, payload = null, method = "POST") {
+      const opts = {
+        method,
+        headers: { "Content-Type": "application/json" },
+      };
+      if (payload && method !== "GET") {
+        opts.body = JSON.stringify(payload);
+      }
+      const res = await fetch(`${AURA_API_BASE}${endpointPath}`, opts);
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        throw new Error(data.error || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    async function checkBackendHealth() {
+      const dot = document.getElementById("db-status-dot");
+      const text = document.getElementById("db-status-text");
+      try {
+        const data = await callApi("/api/v1/health", null, "GET");
+        if (data.ok) {
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+          text.textContent = "LIVE DB CONNECTED";
+        }
+      } catch (_err) {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        text.textContent = "DB CHECK PENDING";
+      }
+    }
+
+    async function submitFarmStake() {
+      const assetId = document.getElementById("farm-asset-id").value.trim();
+      const stakeAura = Number(document.getElementById("farm-stake-amount").value);
+      const statusEl = document.getElementById("farm-status");
+
+      if (!assetId) {
+        statusEl.textContent = "Enter an Asset / Lesson ID first.";
+        return;
+      }
+      if (!Number.isFinite(stakeAura) || stakeAura < 5) {
+        statusEl.textContent = "Minimum stake is 5 AURA.";
+        return;
+      }
+
+      statusEl.textContent = "Submitting stake to FARM...";
+      try {
+        const result = await callApi("/api/v1/farm/stake-curation", {
+          asset_id: assetId,
+          curator_id: state.userId,
+          stake_aura: stakeAura,
+        });
+        statusEl.textContent = `Staked! Total on asset: ${result.totalStaked} AURA (${result.graduated ? "HARVEST_MARKET" : "SEED_PLOT"}).`;
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+      }
+    }
+
+    async function submitAuditVote() {
+      const escrowId = document.getElementById("proof-escrow-id").value.trim();
+      const solverId = document.getElementById("proof-solver-id").value.trim();
+      const netEscrowUsd = Number(document.getElementById("proof-net-usd").value || "0");
+      const statusEl = document.getElementById("proof-status");
+
+      if (!escrowId || !solverId) {
+        statusEl.textContent = "Enter both Escrow ID and Solver User ID.";
+        return;
+      }
+
+      statusEl.textContent = "Sending audit approval...";
+      try {
+        await callApi("/api/v1/aura/audit-vote", {
+          escrow_id: escrowId,
+          solver_id: solverId,
+          net_escrow_usd: netEscrowUsd,
+          auditor_ids: [state.userId],
+          vote: "APPROVE",
+        });
+        statusEl.textContent = "Audit approval recorded.";
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+      }
+    }
+
+    async function sendDealMessage() {
+      const channelType = document.getElementById("deal-channel-type").value;
+      const escrowId = document.getElementById("deal-escrow-id").value.trim();
+      const body = document.getElementById("deal-message-body").value.trim();
+      const statusEl = document.getElementById("deal-status");
+
+      if (!body) {
+        statusEl.textContent = "Type a message before sending.";
+        return;
+      }
+
+      statusEl.textContent = "Sending message...";
+      try {
+        await callApi("/api/v1/social/send-message", {
+          channel_type: channelType,
+          escrow_id: escrowId || null,
+          sender_id: state.userId,
+          recipient_id: null,
+          body,
+        });
+        document.getElementById("deal-message-body").value = "";
+        statusEl.textContent = "Message sent.";
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+      }
+    }
+
+    document.getElementById("track-filter").addEventListener("change", (e) => {
+      const val = e.target.value;
+      document.querySelectorAll("#tab-earn [data-track]").forEach((card) => {
+        const track = card.getAttribute("data-track");
+        card.classList.toggle("hidden", val !== "ALL" && track !== val);
+      });
+    });
+
+    renderWallet();
+    checkBackendHealth();
   </script>
 </body>
 </html>
